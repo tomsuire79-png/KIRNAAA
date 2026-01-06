@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>SMOKIN' FUN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: radial-gradient(circle, #00ff66, #004422);
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3.5em;
+    text-shadow: 5px 5px black;
+}
+
+#character {
+    font-size: 130px;
+    cursor: pointer;
+    margin: 20px;
+    transition: transform 0.1s;
+}
+
+.dance {
+    animation: dance 0.3s infinite alternate;
+}
+
+@keyframes dance {
+    from { transform: rotate(-20deg) scale(1); }
+    to { transform: rotate(20deg) scale(1.15); }
+}
+
+button {
+    background: yellow;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 4px 4px black;
+    margin: 10px;
+}
+
+#score {
+    font-size: 1.5em;
+    margin-top: 10px;
+}
+
+.video-box {
+    margin: 30px auto;
+    width: 90%;
+    max-width: 600px;
+    border: 6px solid yellow;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.frenzy {
+    background: radial-gradient(circle, red, yellow, lime);
+}
+</style>
+</head>
+
+<body>
+
+<h1>SMOKIN' FUN 😎</h1>
+<p>🎯 Clique sur le masque le plus vite possible !</p>
+
+<div id="character">🟢🎭</div>
+<div id="score">Score : 0</div>
+
+<button onclick="toggleMusic()">🎵 MUSIC</button>
+<button onclick="resetGame()">🔄 RESET</button>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="boing">
+    <source src="boing.mp3" type="audio/mpeg">
+</audio>
+
+<div class="video-box">
+    <video controls width="100%">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+</div>
+
+<script>
+const character = document.getElementById("character");
+const scoreEl = document.getElementById("score");
+const music = document.getElementById("music");
+const boing = document.getElementById("boing");
+
+let score = 0;
+
+character.addEventListener("click", () => {
+    score++;
+    boing.currentTime = 0;
+    boing.play();
+    scoreEl.textContent = "Score : " + score;
+    character.style.transform = "scale(1.3)";
+    setTimeout(() => character.style.transform = "scale(1)", 100);
+
+    if (score >= 20) {
+        document.body.classList.add("frenzy");
+        character.classList.add("dance");
+    }
+});
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+        character.classList.add("dance");
+    } else {
+        music.pause();
+        character.classList.remove("dance");
+    }
+}
+
+function resetGame() {
+    score = 0;
+    scoreEl.textContent = "Score : 0";
+    document.body.classList.remove("frenzy");
+    character.classList.remove("dance");
+}
+</script>
+
+</body>
+</html>
